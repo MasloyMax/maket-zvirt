@@ -1,0 +1,15 @@
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+data/
+test-results/
+playwright-report/
+screenshots/
+.idea/
+.vscode/
+.aiforopenide/
+*.log
+.env
+.env.*
+!.env.example

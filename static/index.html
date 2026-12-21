@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный портал администрирования виртуальных машин для практики с API и Playwright.">
+  <title>Maket zVirt — учебная лаборатория</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/dialogs.css">
+  <script defer src="/icons.js"></script>
+  <script defer src="/app.js"></script>
+  <script defer src='/vm-grid.js'></script>
+  <script defer src='/inventory.js'></script>
+  <script defer src="/dialogs.js"></script>
+</head>
+<body>
+  <main id="login-view" class="login-layout">
+    <div class="login-box">
+      <div class="brand"><img src="/favicon.svg" alt="">zVirt <span>Макет</span></div>
+      <section class="login-card">
+        <h1>Портал администрирования</h1>
+        <form id="login-form">
+          <label for="username">Имя пользователя</label>
+          <input id="username" name="username" autocomplete="username" required autofocus>
+          <label for="password">Пароль</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <div id="login-error" class="inline-error" role="alert" hidden></div>
+          <button class="button primary login-submit" type="submit">Войти</button>
+        </form>
+        <div class="demo-title">Учебные учётные записи</div>
+        <div class="demo-accounts">
+          <button data-demo="admin" type="button"><strong>Администратор</strong><span>admin / admin123</span></button>
+          <button data-demo="viewer" type="button"><strong>Наблюдатель</strong><span>viewer / viewer123</span></button>
+        </div>
+      </section>
+      <p>Локальный тренажёр · Виртуальные машины имитируются</p>
+    </div>
+  </main>
+  <div id="workspace" hidden>
+    <header class="topbar">
+      <button id="nav-toggle" class="top-button" type="button" aria-label="Меню разделов" aria-controls="sidebar" aria-expanded="true" data-icon="menu"></button>
+      <div class="brand"><img src="/favicon.svg" alt="">zVirt <span>Макет</span></div>
+      <span class="portal-name">Портал администрирования</span>
+      <div class="top-tools">
+        <button class="top-button" aria-label="Текущие задачи" title="Текущие задачи" data-go="tasks"><span data-icon="tasks"></span><span id="task-count" hidden></span></button>
+        <button class="top-button" aria-label="Справка и практика" title="Справка и практика" data-go="practice" data-icon="help"></button>
+        <div class="user"><span data-icon="user"></span><div><strong id="user-name"></strong><small id="user-role"></small></div></div>
+        <button id="logout" type="button" class="top-button" aria-label="Выйти" title="Выйти" data-icon="logout"></button>
+      </div>
+    </header>
+    <aside id="sidebar">
+      <nav id="nav" aria-label="Основная навигация"></nav>
+      <div class="sidebar-bottom"><span id="connection-status">Стенд доступен</span><small>localhost · версия 1.1</small></div>
+    </aside>
+    <button id="nav-shade" aria-label="Закрыть меню" type="button"></button>
+    <main class="page-main">
+      <div class="page-header">
+        <div class="page-location"><span id="page-parent"></span><h1 id="page-title"></h1></div>
+        <div class="page-actions">
+          <span id="last-updated"></span>
+          <button id="refresh" type="button" class="button secondary" aria-label="Обновить" title="Обновить" disabled><span data-icon="refresh"></span><span>Обновить</span></button>
+        </div>
+      </div>
+      <div id="viewer-banner" class="viewer-banner" hidden>Режим наблюдателя. Доступен только просмотр инфраструктуры.</div>
+      <div id="app-error" class="inline-error" role="alert" hidden></div>
+      <section id="view-content" aria-labelledby="page-title"></section>
+    </main>
+    <div id="vm-menu" class="dropdown" hidden></div>
+  </div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+
